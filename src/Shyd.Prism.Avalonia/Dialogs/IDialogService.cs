@@ -19,13 +19,6 @@ namespace Shyd.Prism.Dialogs;
 /// </summary>
 public interface IDialogService
 {
-    /// <summary>以回调方式打开模态弹窗（Prism 风格，按名称查找注册）。</summary>
-    void ShowDialog(string name, IDialogParameters? parameters, Action<IDialogResult> callback);
-
-    /// <summary>以回调方式打开模态弹窗（Prism 风格，按 ViewModel 类型查找注册）。</summary>
-    void ShowDialog<TViewModel>(IDialogParameters? parameters, Action<IDialogResult> callback)
-        where TViewModel : class, IDialogAware;
-
     /// <summary>
     /// 打开模态弹窗并异步等待结果；用户点标题栏直接关闭时回传 <see cref="ButtonResult.Cancel"/>。
     /// 非UI线程调用时内部自动封送到UI线程。

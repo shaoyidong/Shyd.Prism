@@ -18,16 +18,15 @@
 
 ```xml
 <!-- 引用 NuGet 包（本地源见 pack-local.ps1，或发布到 nuget.org 后直接用） -->
-<PackageReference Include="Shyd.Prism.Core" Version="1.0.0" />
-<PackageReference Include="Shyd.Prism.Avalonia" Version="1.0.0" />
+<PackageReference Include="Shyd.Prism.Core" Version="1.1.0" />
+<PackageReference Include="Shyd.Prism.Avalonia" Version="1.2.0" />
 ```
 
 ### 2. 注册弹窗 / 页面（显式泛型，无反射）
 
 ```csharp
 // Program.cs / ServiceCollection
-services.AddDialog<MyDialogWindow, MyDialogViewModel>();          // 窗口弹窗（自带 chrome）
-services.AddDialog<MyDialogView, MyDialogViewModel>("myDialog");  // 内容弹窗（UserControl 放入 DialogWindow 宿主）
+services.AddDialog<MyDialogView, MyDialogViewModel>("myDialog");  // UserControl 内容弹窗（放入 DialogWindow 宿主）
 services.AddPageForNavigation<MainView, MainViewModel>("Main");   // 区域导航页面
 services.AddSingleton<IEventAggregator, EventAggregator>();       // 事件聚合器
 ```
@@ -51,9 +50,9 @@ public sealed partial class MyDialogViewModel : ViewModelBase, IDialogAware
 
 ```csharp
 // 打开：异步等待结果（内部自动封送 UI 线程、支持超时/宿主配置/复用激活）
-var result = await dialogs.ShowDialogAsync<MyDialogViewModel>(new DialogParameters { ["key"] = value });
-// 或按名称（仿 Prism 的 ShowDialog("name")）
-var result = await dialogs.ShowDialogAsync("myDialog");
+var result = await dialogs.ShowDialogAsync("myDialog", new DialogParameters { ["key"] = value });
+// 也可以按 ViewModel 类型查找（泛型，编译期安全）
+var result = await dialogs.ShowDialogAsync<MyDialogViewModel>();
 ```
 
 ### 4. 页面 ViewModel 实现 INavigationAware + 区域声明

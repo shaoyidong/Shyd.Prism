@@ -29,15 +29,6 @@ public sealed class DialogService : IDialogService
     }
 
     /// <inheritdoc />
-    public void ShowDialog(string name, IDialogParameters? parameters, Action<IDialogResult> callback) =>
-        RunOnUi(() => ShowCore(Resolve(name), parameters, options: null, modal: true, callback));
-
-    /// <inheritdoc />
-    public void ShowDialog<TViewModel>(IDialogParameters? parameters, Action<IDialogResult> callback)
-        where TViewModel : class, IDialogAware =>
-        RunOnUi(() => ShowCore(Resolve<TViewModel>(), parameters, options: null, modal: true, callback));
-
-    /// <inheritdoc />
     public async Task<IDialogResult> ShowDialogAsync(
         string name, IDialogParameters? parameters = null, DialogOptions? options = null)
     {
