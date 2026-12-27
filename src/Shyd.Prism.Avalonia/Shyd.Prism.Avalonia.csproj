@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <!-- 多目标：net8.0 资源同时适用于 net8.0 / net9.0 项目，net10.0 资源供 net10.0+ 项目使用 -->
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -9,11 +10,10 @@
     <!-- 框架自带 XAML 也必须走编译绑定：否则 {Binding} 会生成 ReflectionBindingExtension，
          宿主做 Native AOT 发布时 ILC 会报 RequiresUnreferencedCode 警告（运行时可能被裁剪掉）。 -->
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-    <!-- NuGet 包元数据 -->
-    <Version>1.2.0</Version>
+    <!-- NuGet 包元数据（版本号统一在根目录 Directory.Build.props 维护） -->
     <PackageId>Shyd.Prism.Avalonia</PackageId>
     <Authors>Shyd</Authors>
-    <Description>仿 Prism 的精简 AOT Avalonia 层：DialogService（内容/窗口弹窗）、区域导航（Region/RegionManager）、XAML i18n 标记扩展（loc:Tr）、Toast 通知。</Description>
+    <Description>仿 Prism 的精简 AOT Avalonia 层：DialogService（内容/窗口弹窗）、区域导航（Region/RegionManager）、XAML i18n 标记扩展（loc:Tr）、Toast 通知。仅依赖 Avalonia 与依赖注入抽象（Microsoft.Extensions.DependencyInjection.Abstractions），不绑定 DI 实现与版本。</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/shaoyidong/Shyd.Prism</RepositoryUrl>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
@@ -21,8 +21,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.3.23" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <!-- 最低可用版本作为下界：NuGet 会与宿主项目已引用的更高版本统一，不强制升级 -->
+    <PackageReference Include="Avalonia" Version="11.1.0" />
+    <!-- 只用到了 IServiceCollection / IServiceProvider 与注册扩展方法（都在 Abstractions 里），
+         不引用 DI 实现包：宿主可自由选择 Microsoft.Extensions.DependencyInjection 或其它 IServiceProvider 实现/版本 -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" />
   </ItemGroup>
 
   <ItemGroup>

@@ -26,7 +26,7 @@ public static class Loc
     private static readonly List<ILanguagePack> _packs = new();
     private static readonly Dictionary<string, ILanguagePack> _byCode =
         new(StringComparer.OrdinalIgnoreCase);
-    private static readonly Lock _initGate = new();
+    private static readonly object _initGate = new();
     private static bool _filePacksLoaded;
     private static ILanguagePack _current = null!;
 
